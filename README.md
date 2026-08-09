@@ -19,6 +19,8 @@ A domain controller and two member servers get deployed from scratch, enrolled i
 
 ## Architecture
 
+![Architecture diagram: networking, key vault, compute, and update manager modules for the AUM lab](architecture_diagram.png)
+
 Azure Policy auto-enrolls every VM in the resource group into periodic patch assessment. A Maintenance Configuration defines the weekly schedule and which patch classifications are included (Critical, Security, UpdateRollup). Three Maintenance Assignments link that schedule to each VM. A validation script queries compliance state per VM and exports a JSON report.
 
 ```
@@ -28,6 +30,10 @@ Resource Group (rg-aumlab)
 ├── Compute: DC01 (promoted to AD DS), WS01 + WS02 (domain-joined)
 └── Update Manager: Policy assignment, weekly maintenance config, 3 VM assignments
 ```
+
+![Azure Update Manager machines dashboard showing all three VMs assessed and patch status](Screenshots/azure_aum_machince_dashboard_Screenshot%202026-08-09%20154824.png)
+
+All three VMs enrolled, assessed, and linked to the weekly maintenance schedule.
 
 ## What's in this repo
 
@@ -61,6 +67,8 @@ Full writeup with every command used is in the SOP's addendum section.
 ## Getting started
 
 Full step-by-step instructions, written in plain English with every command in its own block, are in `Lab3_AUM_SOP_Plain_English.pdf`. Requirements: Terraform 1.5+, Azure CLI, PowerShell 7, an Azure subscription.
+
+![PowerShell 7 and Az module installation confirmation](Screenshots/AZ_POWERSHELL_MODULE_INSTALL_Screenshot%202026-08-05%20203252.png)
 
 ---
 
