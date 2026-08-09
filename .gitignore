@@ -1,0 +1,18 @@
+# Terraform variables, this is where your real IP and settings live
+terraform.tfvars
+*.tfvars
+!terraform.tfvars.example
+
+# Terraform state and local cache
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+.terraform/
+*.tfplan
+
+# Generated compliance report, contains live tenant and VM data
+aum-compliance-report.json
+
+# OS junk files
+.DS_Store
+Thumbs.db
